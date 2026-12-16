@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06110D">
+<title>Thrillbox x The Watch King draw</title>
+<meta name="claude:search" content="A Rolex giveaway page for Thrillbox and The Watch King NYC. It explains in three steps how to get tickets by opening boxes with code WATCHKING, shows the prize, lets players look up their ticket count, and runs the live ticket-weighted draw. Simple mobile-first promo page in dark green.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06110D;--card:#0D1C17;--card2:#12251F;--line:rgba(255,255,255,.08);--ink:#F3F5F2;--soft:#C5D0CA;--mute:#8A9A93;--green:#13785F;--mint:#6BD9A3}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.cond{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:900;text-transform:uppercase;line-height:.92}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 22px;border:0;border-radius:14px;font:800 17px/1 "Sofia Sans",sans-serif;color:#04170F;background:var(--mint);text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn.dark{background:var(--card2);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.kw{color:var(--mint);font-weight:800}
+h2{margin:0 0 6px;font-size:clamp(34px,9vw,52px)}
+.sec{padding-top:56px}
+.lead{margin:0 0 20px;color:var(--soft);font-size:17px}
+.card{background:var(--card);border-radius:18px;padding:18px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:16px}
+.top img{height:24px;width:auto}
+.top span{font-size:13px;color:var(--mute);text-align:right}
+.tag{display:none;font-size:12px;color:var(--soft);background:var(--card);border-radius:999px;padding:6px 10px}
+body.host .tag{display:inline-block}body.host .top span{display:none}
+
+/* hero */
+.hero{display:grid;gap:20px}
+.pic{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 60% 35%,#155443,#0A1F18 70%);aspect-ratio:4/3}
+.pic .man{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;object-fit:contain}
+.pic .rlx{position:absolute;left:6%;bottom:8%;width:30%;max-width:170px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.55))}
+.pic .who{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:rgba(6,17,13,.75);border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:700}
+.pic .who img{width:28px;height:28px;border-radius:50%}
+.hero h1{margin:0;font-size:clamp(48px,14vw,84px)}
+.hero h1 span{color:var(--mint)}
+.hero .sub{margin:10px 0 0;font-size:18px;color:var(--soft)}
+.hero .sub b{color:var(--ink)}
+.code{display:flex;align-items:center;gap:12px;margin-top:20px;background:var(--card);border-radius:14px;padding:10px 10px 10px 16px}
+.code small{display:block;color:var(--mute);font-size:13px}
+.code strong{display:block;font:900 32px/1 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:.02em}
+.code button{margin-left:auto;flex:none;border:0;border-radius:10px;background:var(--card2);color:var(--ink);font:700 15px "Sofia Sans",sans-serif;min-height:46px;padding:0 16px;cursor:pointer}
+.hero .btn{margin-top:12px}
+.stores{display:flex;gap:8px;margin-top:10px}
+.store{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:#fff;color:#000;text-decoration:none;font:700 15px/1.05 "Sofia Sans",sans-serif}
+.store svg{width:20px;height:20px;flex:none}
+.store small{display:block;font-size:10px;font-weight:600;opacity:.7}
+.openapp{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.openapp a{color:var(--mint);font-weight:700;text-decoration:none;display:inline-block;padding:10px 0}
+.when{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.when b{color:var(--ink)}
+
+/* steps */
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:16px;padding:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);font-weight:800;font-size:18px}
+.steps b{display:block;font-size:18px;line-height:1.25}
+.steps p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.steps a{color:var(--mint);font-weight:700;text-decoration:none;display:inline-block;padding:8px 0;margin:-8px 0}
+.math{margin-top:12px;background:var(--card);border-radius:16px;overflow:hidden}
+.math div{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:16px}
+.math div:first-child{border-top:0;color:var(--mute);font-size:14px}
+.math div b{color:var(--mint)}
+.note{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:rgba(107,217,163,.1);color:var(--soft);font-size:15px}
+.note b{color:var(--ink)}
+.bonus{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--green);border-radius:16px;padding:16px}
+.bonus strong{flex:none;font:900 40px/1 "Sofia Sans Extra Condensed",sans-serif}
+.bonus p{margin:0;font-size:15px}.bonus p b{display:block;font-size:17px}
+
+/* prize */
+.prize{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.prize .w{background:radial-gradient(closest-side,#173a6e55,transparent),var(--card2);border-radius:14px;padding:12px}
+.prize .w img{margin:0 auto;max-height:180px;width:auto}
+.prize h3{margin:0;font-size:22px;line-height:1.15}
+.prize p{margin:6px 0 0;color:var(--soft);font-size:15px}
+
+/* draw */
+.cd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}.cd>small{color:var(--soft);font-size:15px;margin-right:4px}.cd div{display:flex;align-items:baseline;gap:2px;padding:7px 10px;background:var(--card);border-radius:10px}.cd b{font:900 24px/1 "Sofia Sans Extra Condensed",sans-serif;font-variant-numeric:tabular-nums}.cd div small{font-size:12px;color:var(--mute)}
+.machine{background:var(--card);border-radius:20px;padding:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 12px;font-size:14px;color:var(--mute)}
+.mhead b{color:var(--ink)}
+.win{position:relative;height:300px;overflow:hidden;border-radius:14px;background:#030907}
+.win::before,.win::after{content:"";position:absolute;left:0;right:0;height:104px;z-index:2;pointer-events:none}
+.win::before{top:0;background:linear-gradient(#030907,rgba(3,9,7,0))}
+.win::after{bottom:0;background:linear-gradient(rgba(3,9,7,0),#030907)}
+.sel{position:absolute;left:8px;right:8px;top:114px;height:72px;border-radius:12px;z-index:1;background:rgba(19,120,95,.5);border:1px solid rgba(107,217,163,.5)}
+.reel{position:absolute;left:0;right:0;top:0;z-index:1;will-change:transform}
+.reel div{height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px;font:700 22px/1 "Sofia Sans",sans-serif;white-space:nowrap}
+.reel div b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.reel div span{flex:none;font-size:13px;font-weight:600;color:var(--mute)}.reel div em{font-style:normal;color:var(--ink);background:rgba(255,255,255,.08);border-radius:8px;padding:5px 8px;margin-right:4px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.ctl .btn{width:auto}
+.wcard{display:none;margin-top:10px;text-align:center;padding:18px;border-radius:14px;background:var(--green)}
+.wcard.on{display:block}
+.wcard small{font-weight:700;font-size:14px}
+.wcard h3{margin:4px 0 2px;font:900 clamp(34px,9vw,52px)/1 "Sofia Sans Extra Condensed",sans-serif;overflow-wrap:anywhere}
+.wcard p{margin:0;font-size:14px}
+.fair{margin:10px 0 0;text-align:center;color:var(--mute);font-size:13px}.fair:empty{display:none}
+.skel,.gmsg{display:none}
+body.st-empty .reel,body.st-quiet .reel,body.st-empty .sel,body.st-quiet .sel{display:none}
+body.st-empty .gmsg,body.st-quiet .gmsg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;position:absolute;inset:0;z-index:3;padding:24px}
+.gmsg b{font:900 30px/1 "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase}
+.gmsg span{max-width:300px;color:var(--soft);font-size:15px}
+body.st-empty #mstat,body.st-quiet #mstat,body.st-empty #stats,body.st-quiet #stats,body.st-empty #more,body.st-quiet #more{display:none!important}
+body:not(.host) .host-only{display:none!important}
+body.st-empty .win,body.st-quiet .win{height:170px}
+.machine.done .win{height:216px}.machine.done .sel{top:72px}.machine.done .win::before,.machine.done .win::after{height:60px}
+
+/* entries */
+.search{width:100%;font:16px "Sofia Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:54px;padding:0 16px;margin-bottom:12px}
+.search::placeholder{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font:900 30px/1 "Sofia Sans Extra Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:13px}
+.list{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .n{color:var(--mute);font-size:14px}
+.row .u{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .u i{display:none}
+.meter{display:none}
+.row .t{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .p{text-align:right;color:var(--mute);font-size:13px;white-space:nowrap;min-width:48px}
+.row.hit{background:rgba(107,217,163,.12)}
+.empty{padding:20px 16px;color:var(--soft);text-align:center;font-size:15px}
+.mine{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px}
+.mine b{font-size:17px}.mine em{font-style:normal;color:var(--mint);font-weight:800;white-space:nowrap}
+#more{margin-top:10px}
+
+/* faq */
+details.q{background:var(--card);border-radius:14px;margin-top:8px}
+details.q summary{list-style:none;cursor:pointer;padding:16px 44px 16px 16px;font-weight:700;font-size:16px;position:relative}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";position:absolute;right:16px;top:12px;font-size:24px;font-weight:400;color:var(--mint)}
+details.q[open] summary::after{content:"–"}
+details.q p{margin:0;padding:0 16px 16px;color:var(--soft);font-size:15px}
+details.admin{margin-top:28px;background:var(--card);border-radius:14px;padding:14px 16px}
+details.admin summary{cursor:pointer;color:var(--mute);font-weight:700}
+textarea{width:100%;min-height:150px;margin:12px 0;font:15px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:#030907;border:1px solid var(--line);border-radius:12px;padding:12px}
+input[type=file]{font-size:14px;color:var(--mute)}
+.small{color:var(--mute);font-size:14px;margin:8px 0 0}
+
+footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 0 calc(110px + env(safe-area-inset-bottom))}
+footer img{height:20px;width:auto;margin:0 auto 12px;opacity:.8}
+
+/* sticky bar (phones) */
+.sbar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:#0D1C17;border:1px solid rgba(107,217,163,.35);box-shadow:0 12px 30px rgba(0,0,0,.6);transform:translateY(150%);transition:transform .3s}
+.sbar.on{transform:none}
+.sbar .sc{background:none;border:0;color:inherit;text-align:left;padding:2px 0;font:inherit;cursor:pointer}
+.sbar small{display:block;color:var(--mint);font-size:12px;font-weight:700}
+.sbar b{display:block;font:900 26px/1 "Sofia Sans Extra Condensed",sans-serif}
+.sbar .btn{margin-left:auto;width:auto;min-height:48px;padding:0 18px;font-size:16px}
+body.host .sbar{display:none}
+
+/* lock */
+.lock{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(3,8,6,.85);padding:20px}
+.lock.on{display:grid}
+.lock form{width:min(380px,100%);background:var(--card);border-radius:20px;padding:24px}
+.lock h2{font:900 32px/1 "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase}
+.lock p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.lock input{width:100%;font:16px "Sofia Sans",sans-serif;color:var(--ink);background:#030907;border:1px solid var(--line);border-radius:12px;min-height:50px;padding:0 14px;margin-bottom:10px}
+.lock .err{color:#FF8A80;font-size:14px;min-height:20px;margin:8px 0 0}
+.lock .x{display:block;text-align:center;margin-top:10px;color:var(--mute);font-size:14px}
+
+/* desktop */
+@media(min-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:12px}
+  .pic{order:2;aspect-ratio:4/4.4}
+  .hero h1{font-size:clamp(64px,7vw,96px)}
+  .sec{padding-top:80px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .sbar{display:none}
+  footer{padding-bottom:48px}
+  .narrow{max-width:720px}
+}
+@media(max-width:350px){.stores{flex-direction:column}.code strong{font-size:28px}.stats b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <img src="img/thrillbox.svg" alt="Thrillbox" width="230" height="47">
+  <span>with @thewatchkingnyc</span>
+  <span class="tag" id="mode">Preview</span>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="pic">
+    <img class="man" fetchpriority="high" src="img/watchking.webp" alt="The Watch King" width="900" height="1350">
+    <img class="rlx" src="img/rolex.webp" alt="Rolex Datejust 41 with a blue dial" width="444" height="841">
+    <div class="who"><img src="img/wk-avatar.webp" alt="" width="28" height="28">The Watch King</div>
+  </div>
+  <div>
+    <h1 class="cond">Win this <span>Rolex</span></h1>
+    <p class="sub">A Rolex Datejust 41, given away by <b>The Watch King</b> and <b>Thrillbox</b>. Sign up with code <span class="kw">WATCHKING</span> and every $25 you spend on boxes is one ticket.</p>
+    <div class="code">
+      <div><small>Your code</small><strong>WATCHKING</strong></div>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <a class="btn" id="getapp" href="#get">Get Thrillbox</a>
+    <div class="stores">
+      <a class="store" data-store="ios" href="https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&amp;c=rolex_giveaway&amp;deep_link_value=referral&amp;deep_link_sub1=WATCHKING" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
+      <a class="store" data-store="android" href="https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&amp;c=rolex_giveaway&amp;deep_link_value=referral&amp;deep_link_sub1=WATCHKING" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M1.34.92a1.49 1.49 0 0 0-.11.57v21.02c0 .21.04.42.12.6l11.16-11.09z"/><path fill="#FBBC04" d="m22.02 13.3-3.92 2.22-3.52-3.5 3.55-3.52 3.89 2.2a1.49 1.49 0 0 1 0 2.6z"/><path fill="#4285F4" d="M13.54 10.99 16.8 7.75 3.45.2A1.47 1.47 0 0 0 2.5.02z"/><path fill="#EA4335" d="m13.54 13.06-11 10.93c.3.04.61-.02.9-.18l13.33-7.54z"/></svg><span><small>Get it on</small>Google Play</span></a>
+    </div>
+    <p class="when">Winner picked <b>live on @thewatchkingnyc</b>. <span id="cd"></span></p>
+  </div>
+</section>
+
+<section class="wrap sec two" id="how">
+  <div>
+    <h2 class="cond">How it works</h2>
+    <p class="lead">Three steps. Tickets count by themselves.</p>
+    <ol class="steps">
+      <li><div><b>Follow us both on Instagram</b><p><a href="https://www.instagram.com/thewatchkingnyc/" target="_blank" rel="noopener">@thewatchkingnyc</a> and <a href="https://www.instagram.com/thrillboxapp/" target="_blank" rel="noopener">@thrillboxapp</a>. We check this before handing over the watch.</p></div></li>
+      <li><div><b>Sign up in Thrillbox with code WATCHKING</b><p>Download the app and enter the code when you create your account. Only accounts with this code can win.</p></div></li>
+      <li><div><b>Open boxes. Every $25 = 1 ticket</b><p>The more you open, the more tickets you have and the better your chance.</p></div></li>
+    </ol>
+  </div>
+  <div>
+    <div class="math">
+      <div><span>Box you open</span><span>Tickets</span></div>
+      <div><span>First Tick box · $25</span><b>1 ticket</b></div>
+      <div><span>Entry box · $50</span><b>2 tickets</b></div>
+      <div><span>Select box · $100</span><b>4 tickets</b></div>
+      <div><span>Supreme box · $250</span><b>10 tickets</b></div>
+    </div>
+    <p class="note"><b>You don't need to send us anything.</b> Tickets are added to your account automatically within a few minutes. Check them below by your username.</p>
+    <div class="bonus"><strong>100%</strong><p><b>Deposit match up to $250</b>New accounts with code WATCHKING get their first deposit matched.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec narrow">
+  <h2 class="cond">The prize</h2>
+  <div class="card prize">
+    <div class="w"><img src="img/rolex.webp" alt="Rolex Datejust 41, reference 126300" width="444" height="841" loading="lazy"></div>
+    <div><h3>Rolex Datejust 41</h3><p>Ref. 126300, bright blue dial, Oyster bracelet. Brand new. Retail price $8,950.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec narrow" id="entries">
+  <h2 class="cond" id="lh">Check your tickets</h2>
+  <p class="lead">Type your Thrillbox username to see how many tickets you have.</p>
+  <input class="search" id="q" type="search" placeholder="Your Thrillbox username" aria-label="Your Thrillbox username" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="stats" id="stats"></div>
+  <div class="list" id="list"></div>
+  <button class="btn dark" id="more">Show all</button>
+</section>
+
+<section class="wrap sec narrow" id="drawsec">
+  <h2 class="cond">The live draw</h2>
+  <p class="lead">The Watch King picks the winner live on Instagram. Each ticket is one spot in the draw, so more tickets means a better chance.</p>
+  <div class="machine" id="draw">
+    <div class="mhead"><b>All tickets</b><span id="mstat"></span></div>
+    <div class="win"><div class="sel"></div><div class="reel" id="reel"></div>
+      <div class="gmsg"><b id="gt"></b><span id="gs"></span></div>
+    </div>
+    <div class="ctl host-only">
+      <button class="btn" id="go"><span>Draw the winner</span></button>
+      <button class="btn dark" id="reset">Reset</button>
+    </div>
+    <div class="wcard" id="wcard" aria-live="polite"></div>
+    <p class="fair" id="fair"></p>
+  </div>
+</section>
+
+<section class="wrap sec narrow" id="get">
+  <h2 class="cond">Questions</h2>
+  <details class="q"><summary>Do I need to post, tag or send anything?</summary><p>No. Just follow both accounts, sign up with code WATCHKING and open boxes. Tickets are counted automatically.</p></details>
+  <details class="q"><summary>I already have a Thrillbox account</summary><p>Only accounts registered with code WATCHKING can win. If your account was made with a different code, it can't join this giveaway.</p></details>
+  <details class="q"><summary>How do I see my tickets?</summary><p>Type your Thrillbox username in "Check your tickets" above. New tickets show up within a few minutes after you open a box.</p></details>
+  <details class="q"><summary>When and how is the winner picked?</summary><p>Live on @thewatchkingnyc. The draw picks one ticket at random from all tickets, and the owner of that ticket wins the Rolex.</p></details>
+  <details class="q"><summary>What is the 100% deposit match?</summary><p>New accounts with code WATCHKING get their first deposit matched 100%, up to $250.</p></details>
+  <p class="openapp">Already have the app with code WATCHKING? <a href="https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&amp;c=rolex_giveaway&amp;deep_link_value=referral&amp;deep_link_sub1=WATCHKING" target="_blank" rel="noopener">Open Thrillbox →</a></p>
+
+  <details class="admin host-only">
+    <summary>Load entries by hand (team only)</summary>
+    <p class="small">One player per line: <code>username, tickets</code>. Or pick a .csv file. Saved in this browser only.</p>
+    <textarea id="ta" placeholder="watchguy_mike, 12&#10;nyc.ice, 4"></textarea>
+    <input type="file" id="file" accept=".csv,.txt" aria-label="Pick a CSV file">
+    <div class="ctl"><button class="btn" id="apply">Use these entries</button><button class="btn dark" id="sample">Back to live list</button></div>
+    <p class="small" id="msg"></p>
+  </details>
+</section>
+</main>
+
+<footer class="wrap"><img src="img/thrillbox.svg" alt="Thrillbox" width="230" height="47">18+ only. Thrillbox × The Watch King Rolex giveaway. Prize: one Rolex Datejust 41, ref. 126300. To win, you must follow @thewatchkingnyc and @thrillboxapp on Instagram and be registered with code WATCHKING. Every $25 spent on boxes during the giveaway is one ticket. New accounts with code WATCHKING get their first deposit matched 100%, up to $250. Full rules apply.</footer>
+
+<div class="sbar" id="sbar" aria-hidden="true"><button class="sc" id="copy2" type="button" tabindex="-1"><small>Code · tap to copy</small><b>WATCHKING</b></button><a class="btn" href="#get" tabindex="-1" id="getapp2">Get Thrillbox</a></div>
+<button id="copy3" type="button" hidden><span></span></button>
+<div class="lock" id="lock"><form id="lockf" autocomplete="off"><h2>Host access</h2><p>Enter the host password to run the live draw.</p><input id="pw" type="password" placeholder="Password" aria-label="Host password"><button class="btn" type="submit">Unlock</button><p class="err" id="pwerr"></p><a class="x" href="#">Back to the public page</a></form></div>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='tbx-watchking-entries';
+const mask=u=>{u=String(u);const n=u.length;if(n<2)return '*';let h=2166136261;for(const c of u.toLowerCase()){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  const r=()=>{h=(h+0x6D2B79F5)>>>0;let x=h;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296};
+  const idx=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  const k=Math.max(1,Math.min(n-1,Math.round(n*.55))),hide=new Set(idx.slice(0,k));return [...u].map((c,i)=>hide.has(i)?'*':c).join('')};
+const nm=u=>esc(mask(u));
+const dn=e=>esc(e.m||mask(e.u));
+const wn=e=>(document.body.classList.contains('host')&&e.u)?esc(e.u):dn(e);
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const A=['watch','ice','nyc','diamond','rolex','ap','grail','tick','luxe','bling','brooklyn','bronx','47th','gold','chrono','sub','dial','vvs','tennis','cuban'];
+const B=['guy','king','queen','collector','hunter','lover','daddy','boss','fiend','kid','mike','tony','jay','lena','sami','dre','nico','vic','rosa','yusuf'];
+function sample(){
+  seed=7;const out=[],seen=new Set();
+  while(out.length<148){
+    const s=['_','.',''][Math.floor(rnd()*3)];
+    let u=A[Math.floor(rnd()*A.length)]+s+B[Math.floor(rnd()*B.length)];
+    if(rnd()<.5)u+=Math.floor(rnd()*99);
+    if(seen.has(u))continue;seen.add(u);
+    const r=rnd();let t=r<.55?1+Math.floor(rnd()*3):r<.85?4+Math.floor(rnd()*8):r<.97?12+Math.floor(rnd()*20):35+Math.floor(rnd()*40);
+    const isNew=false;
+    out.push({u,t,n:isNew});
+  }
+  return out;
+}
+
+let base=null,custom=false,live=null,src='demo';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length){base=s;custom=true}}catch(e){}
+let entries=[],state='full';
+async function fetchLive(){try{const r=await fetch('entries.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d||!Array.isArray(d.entries))throw 0;live=d}catch(e){}}
+const MIN=25; // below this many players the public page hides counts and the list
+let total=0,winner=null,showAll=false,spinning=false;
+
+function prep(){entries.sort((a,b)=>b.t-a.t);total=entries.reduce((s,e)=>s+e.t,0);
+  const up=live&&live.updatedAt?new Date(live.updatedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+  $('mode').innerHTML=src==='live'?`<b style="color:var(--mint)">●</b> Live · updated ${up}`:src==='custom'?'<b>●</b> Manual entries loaded':state==='empty'?'<b>●</b> Preview · no entries yet':state==='quiet'?'<b>●</b> Preview · first few entries':'<b>●</b> Preview · test entries';
+  $('mstat').textContent=`${entries.length.toLocaleString()} players · ${total.toLocaleString()} tickets`;}
+function renderStats(){
+  $('stats').innerHTML=`<div><b>${entries.length.toLocaleString()}</b><span>players</span></div><div><b>${total.toLocaleString()}</b><span>tickets</span></div><div><b>${(entries[0]?entries[0].t:0).toLocaleString()}</b><span>most by one player</span></div>`;
+}
+const START=NaN; // set when dates are confirmed
+const HOSTH='6ba9bee32f152000b53cde93145c08a41192a421dacaf6fea660d4b387deea66';let unlocked=false;
+let rq=0;
+async function renderList(){
+  const q=$('q').value.trim().toLowerCase().replace(/^@/,'');
+  const my=++rq,hq=q?await sha(q):'';if(my!==rq)return;
+  const hit=e=>e.h?e.h===hq:(e.u||'').toLowerCase()===q;
+  if(state!=='full'){
+    $('lh').textContent='Check your tickets';
+    if(!q){$('list').innerHTML='<div class="empty">Type your full username to see your tickets. Every name is revealed at the live draw.</div>';return}
+    const me=entries.find(hit);
+    $('list').innerHTML=me?`<div class="mine"><b>@${esc(q)} — you're in</b><em>${me.t} ${me.t===1?'ticket':'tickets'}</em></div>`:'<div class="empty">No tickets for that username yet. Open a box with code WATCHKING and they land here within minutes.</div>';
+    return}
+  $('lh').textContent='All tickets';
+  let rows=entries.map((e,i)=>({...e,i}));
+  if(q)rows=rows.filter(e=>hit(e)||(e.u&&e.u.toLowerCase().includes(q)));
+  const lim=showAll||q?rows.length:20,max=entries[0]?entries[0].t:1;
+  $('list').innerHTML=rows.slice(0,lim).map(e=>`<div class="row${winner&&winner===entries[e.i]?' hit':''}"><span class="n">${e.i+1}</span><span class="u">${dn(e)}${e.n?'<i>New</i>':''}</span><span class="meter"><span style="width:${(e.t/max*100).toFixed(1)}%"></span></span><span class="t">${e.t} ${e.t===1?'ticket':'tickets'}</span><span class="p">${(e.t/total*100).toFixed(2)}%</span></div>`).join('')||'<div class="empty">No tickets for that exact username yet. Open a box with code WATCHKING to join.</div>';
+  $('more').style.display=(!q&&!showAll&&rows.length>20)?'':'none';
+}
+
+const rowH=()=>document.querySelector('.reel div')?.offsetHeight||72;
+const pad=k=>String(k).padStart(2,'0');
+const item=x=>`<div><b>${dn(x.e)}</b><span><em>Ticket ${pad(x.k)}</em>${x.e.t>1?` of ${pad(x.e.t)}`:''}</span></div>`;
+let tk=0,tkBusy=false;
+function ticker(){clearInterval(tk);tk=setInterval(()=>{if(spinning||winner||tkBusy||reduce||document.hidden)return;tkBusy=true;const r=$('reel'),h=rowH(),off=(r.parentElement.offsetHeight/2-h/2)-3*h;r.style.transition='transform .7s cubic-bezier(.4,0,.2,1)';r.style.transform=`translateY(${off-h}px)`;setTimeout(()=>{if(spinning||winner){tkBusy=false;return}r.firstElementChild&&r.firstElementChild.remove();r.insertAdjacentHTML('beforeend',item(weighted()));r.style.transition='none';r.style.transform=`translateY(${off}px)`;tkBusy=false},750)},1500)}
+function idleReel(){
+  const pick=[];for(let i=0;i<7;i++)pick.push(weighted());
+  const r=$('reel');r.style.transition='none';
+  r.innerHTML=pick.map(item).join('');
+  const off=($('reel').parentElement.offsetHeight/2-rowH()/2)-3*rowH();
+  r.style.transform=`translateY(${off}px)`;
+}
+function randInt(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+function weighted(){const ticket=randInt(total)+1;let acc=0;for(const e of entries){acc+=e.t;if(ticket<=acc)return{e,ticket,k:ticket-(acc-e.t)}}}
+function draw(){
+  if(spinning||!entries.length)return;spinning=true;$('go').disabled=true;$('draw').classList.remove('done');$('wcard').classList.remove('on');$('fair').textContent='Shuffling every ticket…';
+  const w=weighted(),{e,ticket,k}=w,n=64,list=[];
+  for(let i=0;i<n;i++)list.push(weighted());
+  list.push(w,weighted(),weighted(),weighted());
+  const reel=$('reel');reel.style.transition='none';reel.style.transform='translateY(0)';reel.innerHTML=list.map(item).join('');
+  const h=rowH(),win=reel.parentElement.offsetHeight,y=n*h-(win/2-h/2),dur=reduce?0:7000;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{reel.style.transition=`transform ${dur}ms cubic-bezier(.12,.72,.1,1)`;reel.style.transform=`translateY(${-y}px)`}));
+  setTimeout(()=>{
+    spinning=false;$('go').disabled=false;$('go').querySelector('span').textContent='Draw again';winner=e;
+    $('wcard').innerHTML=`<small>And the Rolex goes to</small><h3>@${wn(e)}</h3><p>Ticket ${pad(k)}${e.t>1?` of ${pad(e.t)}`:''} · ${(e.t/total*100).toFixed(2)}% chance</p>`;
+    $('wcard').classList.add('on');$('draw').classList.add('done');reel.style.transition='transform .4s';reel.style.transform=`translateY(${-(n*h-(216/2-h/2))}px)`;
+    $('fair').textContent=`Winning ticket #${ticket.toLocaleString()} of ${total.toLocaleString()}, picked by the browser's secure random generator.${e.id&&document.body.classList.contains('host')?` Back office user ID: ${e.id}.`:''}`;
+    confetti();renderList();
+  },dur+150);
+}
+
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(){
+  if(reduce)return;
+  cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const C=['#6BD9A3','#8CE6BA','#F4F4F1','#C9D3D8','#2E5BD0','#13785F'];
+  for(let k=0;k<2;k++)for(let i=0;i<170;i++){const l=k===0;
+    parts.push({x:l?-10:innerWidth+10,y:innerHeight*.75,vx:(l?1:-1)*(5+Math.random()*11),vy:-(11+Math.random()*12),r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:10+Math.random()*8,c:C[i%C.length],life:0})}
+  cancelAnimationFrame(raf);tick();
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of parts){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;const f=Math.abs(Math.cos(p.life/8));
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h*f/2,p.w,p.h*f+1);cx.restore()}
+  parts=parts.filter(p=>p.y<innerHeight+40&&p.life<420);
+  if(parts.length)raf=requestAnimationFrame(tick);else cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+const END=NaN; // set when dates are confirmed
+function cd(){
+  if(!(END>0)){$('cd').textContent='Date coming soon.';return}
+  let s=Math.max(0,Math.floor((END-Date.now())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  $('cd').textContent=END-Date.now()<=0?'Tickets are closed.':`Tickets close in ${d?d+'d ':''}${h}h ${String(m).padStart(2,'0')}m.`;
+}
+
+function parse(txt){
+  const out=[];
+  txt.split(/\r?\n/).forEach(line=>{const p=line.split(/[,;\t]/).map(s=>s.trim());if(!p[0])return;const t=parseInt(p[1],10);if(!(t>0))return;out.push({u:p[0].replace(/^@/,''),t,n:/new/i.test(p[2]||'')})});
+  return out;
+}
+function resetDraw(){winner=null;$('draw').classList.remove('done');idleReel();$('wcard').classList.remove('on');$('fair').textContent='';$('go').querySelector('span').textContent='Draw the winner';}
+function load(list,isCustom){
+  base=list;custom=isCustom;
+  try{isCustom?localStorage.setItem(KEY,JSON.stringify(list)):localStorage.removeItem(KEY)}catch(e){}
+  setState();
+}
+
+$('copy').addEventListener('click',()=>{const b=$('copy');const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1800)};try{navigator.clipboard.writeText('WATCHKING').then(done,()=>{b.textContent='WATCHKING'})}catch(e){b.textContent='WATCHKING'}});
+$('go').addEventListener('click',draw);
+$('reset').addEventListener('click',()=>{if(!spinning){resetDraw();renderList()}});
+$('q').addEventListener('input',renderList);
+$('more').addEventListener('click',()=>{showAll=true;renderList()});
+$('apply').addEventListener('click',()=>{const l=parse($('ta').value);if(!l.length){$('msg').textContent='No valid lines found. Use: username, tickets';return}load(l,true);$('msg').textContent=`Loaded ${l.length} players.`});
+$('sample').addEventListener('click',()=>{base=null;custom=false;try{localStorage.removeItem(KEY)}catch(e){}setState();$('msg').textContent='Back to the live list.'});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('ta').value=t;$('msg').textContent='File read. Press "Use these entries".'})});
+addEventListener('resize',()=>{if(!spinning&&!winner)idleReel()});
+
+function setState(){
+  const h=location.hash;let ok=false;try{ok=sessionStorage.getItem('tbx-host')===HOSTH}catch(e){}
+  const want=h==='#host',host=want&&(ok||unlocked);
+  $('lock').classList.toggle('on',want&&!host);if(want&&!host)setTimeout(()=>$('pw').focus(),50);
+  document.body.classList.toggle('host',host);
+  if(h==='#demo'){src='demo';entries=sample()}else if(h==='#few'){src='demo';entries=sample().slice(-6)}else if(h==='#empty'){src='demo';entries=[]}
+  else if(custom&&base){src='custom';entries=base.slice()}else if(live){src='live';entries=live.entries.slice()}else{src='demo';entries=sample()}
+  state=!entries.length?'empty':(!host&&entries.length<MIN)?'quiet':'full';
+  document.body.classList.toggle('st-empty',state==='empty');document.body.classList.toggle('st-quiet',state==='quiet');
+  $('gt').textContent=state==='empty'?(Date.now()<START?'Starts soon':'No tickets yet'):'Tickets are coming in';
+  $('gs').textContent=state==='empty'?'Every $25 spent on boxes with code WATCHKING adds a ticket here.':'Names are shown at the live draw. Check your own tickets above.';
+  $('go').disabled=state==='empty';
+  winner=null;prep();renderStats();renderList();if(entries.length)resetDraw();
+}
+addEventListener('hashchange',setState);
+$('lockf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('pw').value;if(await sha(v)===HOSTH){unlocked=true;try{sessionStorage.setItem('tbx-host',HOSTH)}catch(e){}$('pw').value='';$('pwerr').textContent='';setState()}else{$('pwerr').textContent='Wrong password.';$('pw').select()}});
+setState();fetchLive().then(()=>{if(live)setState()});
+setInterval(async()=>{await fetchLive();if(src==='live'&&!spinning&&!winner)setState()},60000);
+ticker();cd();setInterval(cd,1000);
+
+const OL='https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&c=rolex_giveaway&deep_link_value=referral&deep_link_sub1=WATCHKING',AS_URL='https://apps.apple.com/us/app/thrillbox/id6811646172',GP_URL='https://play.google.com/store/apps/details?id=com.tech5711.thrillbox';
+const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+const ga=$('getapp');ga.href=OL;ga.target='_blank';ga.rel='noopener';const ga2=$('getapp2');ga2.href=OL;ga2.target='_blank';ga2.rel='noopener';ga2.addEventListener('click',()=>{try{navigator.clipboard.writeText('WATCHKING').catch(()=>{})}catch(e){}});
+if(!isIOS&&!isAnd){document.querySelectorAll('.store').forEach(a=>{a.href=a.dataset.store==='ios'?AS_URL:GP_URL})}
+const cc=()=>{try{navigator.clipboard.writeText('WATCHKING').catch(()=>{})}catch(e){}};
+ga.addEventListener('click',cc);document.querySelectorAll('.store,.openapp a').forEach(a=>a.addEventListener('click',cc));
+if(isIOS||isAnd){document.querySelectorAll('.stores').forEach(s=>{const keep=s.querySelector(`[data-store="${isIOS?'ios':'android'}"]`);if(keep)s.prepend(keep)})}
+const cp2=$('copy2'),cp2s=cp2.querySelector('small');cp2.addEventListener('click',()=>{try{navigator.clipboard.writeText('WATCHKING').then(()=>{cp2s.textContent='Copied ✓';setTimeout(()=>cp2s.textContent='Code · tap to copy',1800)},()=>{})}catch(e){}});
+const cp3=$('copy3'),cp3s=cp3.querySelector('span');cp3.addEventListener('click',()=>{try{navigator.clipboard.writeText('WATCHKING').then(()=>{cp3s.textContent='Copied ✓';setTimeout(()=>cp3s.textContent='100% match up to $250 · tap to copy',1800)},()=>{cp3s.textContent='Copy failed, type it in the app'})}catch(e){}});
+if('IntersectionObserver' in window){let codeVis=true,footVis=false,getVis=false;const sb=$('sbar');const upd=()=>{const on=!codeVis&&!footVis&&!getVis;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');cp2.tabIndex=on?0:-1;ga2.tabIndex=on?0:-1};
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.classList.contains('code'))codeVis=e.isIntersecting||e.boundingClientRect.top>0;else if(e.target.tagName==='FOOTER')footVis=e.isIntersecting;else getVis=e.isIntersecting}upd()});io.observe(document.querySelector('.hero .code'));io.observe(document.querySelector('footer'))}
+}
+</script>
+</body>
+</html>
