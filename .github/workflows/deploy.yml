@@ -23,7 +23,7 @@ jobs:
           mkdir _site
           unzip -o watchking-thrillbox-site.zip -d _site
           if [ -f entries.json ]; then cp entries.json _site/entries.json; fi
-          if [ -f patch.css ]; then cp patch.css _site/patch.css; sed -i 's#</head>#<link rel="stylesheet" href="patch.css"></head>#' _site/index.html; fi
+          if [ -f index.html ]; then cp index.html _site/index.html; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
