@@ -195,7 +195,7 @@ body.host .sbar{display:none}
 .dbox::before{content:"";position:absolute;left:50%;top:44%;width:320px;height:250px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 70%,#fff 8%),transparent);opacity:.45;filter:blur(18px)}
 .dbox::after{content:"";position:absolute;left:50%;bottom:30px;width:270px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
 .dbox img{position:relative;z-index:1;width:min(330px,92%);height:auto;max-height:270px;object-fit:contain}
-.dbtns{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:12px}
+.dbtns{display:grid}
 .dbtn{display:flex;align-items:center;justify-content:center;min-height:62px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#F4F4F1;font:500 20px/1 "Sofia Sans",sans-serif;text-decoration:none;cursor:pointer}
 .dbtn.go{border-color:rgba(46,184,151,.45);background:linear-gradient(90deg,#106852,#2FAE8B);font-weight:600;box-shadow:0 8px 30px rgba(46,174,139,.25)}
 .dbtn:disabled{opacity:.5;cursor:default}
@@ -339,7 +339,7 @@ html.rv-lock,html.rv-lock body{overflow:hidden}
     <h3 id="dtitle">Loading the boxes…</h3>
     <div class="drange"><div><small>FROM</small><b id="dfrom">–</b></div><i></i><div><small>UP TO</small><b id="dupto">–</b></div></div>
     <div class="dbox"><img id="dart" alt="" width="330" height="270"></div>
-    <div class="dbtns"><button class="dbtn" id="dspin" type="button" disabled>Demo</button><a class="dbtn go" id="dopen" target="_blank" rel="noopener">Open in Thrillbox</a></div>
+    <div class="dbtns"><button class="dbtn go" id="dspin" type="button" disabled>Open</button></div>
   </div>
   <p class="dfine">Demo only: spins don't add tickets, and demo results don't follow a box's odds. Real odds are shown in the app.</p>
 </section>
@@ -896,7 +896,7 @@ const fx={raf:0,ps:[],t0:0,life:0,
   stop(){cancelAnimationFrame(this.raf);this.ps=[];fxx.clearRect(0,0,fxc.width,fxc.height)}
 };
 
-// The box page: the feed's title, range and art, with the app's Demo and Open buttons.
+// The box page: the feed's title, range and art, with one Open that starts the demo.
 function choose(i){
   if(rvOn||!D.boxes[i])return;box=D.boxes[i];
   const wt=weights(box.items,box.oddsTotal);let sum=0;cum=wt.map(v=>sum+=v);
@@ -904,7 +904,7 @@ function choose(i){
   const vals=box.items.map(x=>x.v);
   $('dtitle').textContent=box.title;$('dfrom').textContent=usd(Math.min(...vals));$('dupto').textContent=usd(Math.max(...vals));
   $('dpage').style.setProperty('--hue',box.hue);$('dart').src=box.closed;$('dart').alt=box.title;
-  const open=$('dopen');open.textContent=`Open for ${usd(box.price)}`;open.setAttribute('aria-label',`Open the ${box.title} for ${usd(box.price)} in the Thrillbox app`);
+  $('dspin').setAttribute('aria-label',`Open the ${box.title}, demo`);
   $('dspin').disabled=!(sum>0);
 }
 function load(){
@@ -918,7 +918,6 @@ function load(){
   }).catch(()=>{$('dtitle').textContent="The demo isn't available right now.";loading=null});
   return loading;
 }
-$('dopen').href=DOL;$('dopen').addEventListener('click',cc);
 $('rvGet').href=DOL;$('rvGet').addEventListener('click',cc);
 $('dtabs').addEventListener('click',e=>{const b=e.target.closest('.dtab');if(b)choose(Number(b.dataset.i))});
 $('dspin').addEventListener('click',()=>{sndInit();load().then(openRv)});
