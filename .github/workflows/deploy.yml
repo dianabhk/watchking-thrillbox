@@ -24,6 +24,7 @@ jobs:
           unzip -o watchking-thrillbox-site.zip -d _site
           if [ -f entries.json ]; then cp entries.json _site/entries.json; fi
           if [ -f index.html ]; then cp index.html _site/index.html; fi
+          if [ -d demo ]; then cp -R demo _site/demo; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

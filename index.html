@@ -7,7 +7,7 @@
 <title>Thrillbox x The Watch King draw</title>
 <meta name="claude:search" content="A Rolex giveaway page for Thrillbox and The Watch King NYC. It explains in three steps how to get tickets by opening boxes with code WATCHKING, shows the prize, lets players look up their ticket count, and runs the live ticket-weighted draw. Simple mobile-first promo page in dark green.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#06110D;--card:#0D1C17;--card2:#12251F;--line:rgba(255,255,255,.08);--ink:#F3F5F2;--soft:#C5D0CA;--mute:#8A9A93;--green:#13785F;--mint:#6BD9A3}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -175,6 +175,94 @@ body.host .sbar{display:none}
 .lock .err{color:#FF8A80;font-size:14px;min-height:20px;margin:8px 0 0}
 .lock .x{display:block;text-align:center;margin-top:10px;color:var(--mute);font-size:14px}
 
+/* demo spins: the box page and the app's reveal (RevealView, ReelRevealStage, ResultStage) */
+.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.dtab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16px/1.1 "Sofia Sans",sans-serif;cursor:pointer}
+.dtab img{width:64px;height:64px;object-fit:contain;margin-bottom:4px}
+.dtab small{color:var(--mute);font-size:14px;font-weight:700}
+.dtab[aria-pressed=true]{border-color:var(--mint);background:var(--card2)}
+.dtab[aria-pressed=true] small{color:var(--mint)}
+.dpage{--hue:#0E5C4A;position:relative;overflow:hidden;border-radius:22px;padding:26px 16px 16px;text-align:center;background:linear-gradient(#0C1613,#0A0C0C 45%,#080909)}
+.dpage::before{content:"";position:absolute;left:-140px;top:-120px;width:380px;height:320px;border-radius:50%;background:#0E5C4A;filter:blur(70px);opacity:.55;pointer-events:none}
+.dpage>*{position:relative}
+.dpage h3{margin:0;font:700 32px/1.1 "Sofia Sans",sans-serif;color:#F4F4F1}
+.drange{display:flex;justify-content:center;align-items:stretch;gap:16px;margin-top:10px}
+.drange i{width:1px;background:rgba(255,255,255,.14)}
+.drange small{display:block;font-size:12px;letter-spacing:.08em;color:rgba(244,244,241,.6)}
+.drange b{display:block;font:600 22px/1.2 "Sofia Sans",sans-serif;color:#F4F4F1;font-variant-numeric:tabular-nums}
+.drange div+i+div b{color:#E2B55B}
+.dbox{position:relative;height:280px;display:grid;place-items:center;margin:4px 0 8px}
+.dbox::before{content:"";position:absolute;left:50%;top:44%;width:320px;height:250px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 70%,#fff 8%),transparent);opacity:.45;filter:blur(18px)}
+.dbox::after{content:"";position:absolute;left:50%;bottom:30px;width:270px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
+.dbox img{position:relative;z-index:1;width:min(330px,92%);height:auto;max-height:270px;object-fit:contain}
+.dbtns{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:12px}
+.dbtn{display:flex;align-items:center;justify-content:center;min-height:62px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#F4F4F1;font:500 20px/1 "Sofia Sans",sans-serif;text-decoration:none;cursor:pointer}
+.dbtn.go{border-color:rgba(46,184,151,.45);background:linear-gradient(90deg,#106852,#2FAE8B);font-weight:600;box-shadow:0 8px 30px rgba(46,174,139,.25)}
+.dbtn:disabled{opacity:.5;cursor:default}
+.dfine{margin:10px 0 0;color:var(--mute);font-size:13px;text-align:center}
+
+.rv{position:fixed;inset:0;z-index:80;overflow:hidden;color:#F4F4F1;font-family:"Sofia Sans",sans-serif;opacity:0;transition:opacity .4s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.rv[hidden]{display:none}
+.rv.on{opacity:1}
+.rv-bg,.rv-ground,.rv-halo{position:absolute;inset:0;pointer-events:none}
+.rv-bg,.rv-ground{background:linear-gradient(#0C1613,#0A0C0C 45%,#080909)}
+.rv-glow{position:absolute;left:-140px;top:-120px;width:380px;height:320px;border-radius:50%;filter:blur(70px);opacity:.55;background:#0E5C4A}
+.rv-halo{opacity:0}
+.rv-ground{opacity:0;transition:opacity .3s ease-out}
+.rv-ground.on{opacity:1}
+.rv-ground .rv-glow{background:var(--tc);opacity:.275}
+.rv-lat{position:absolute;left:-50%;top:-50%;width:200%;height:200%;opacity:.2;transform:rotate(-30deg);background-size:58px 58px}
+.rv-latw{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle calc(56vh) at 50% 0,#fff 0,rgba(255,255,255,.7) 50%,transparent 100%);mask-image:radial-gradient(circle calc(56vh) at 50% 0,#fff 0,rgba(255,255,255,.7) 50%,transparent 100%)}
+.rv-floor{position:absolute;inset:0;background:linear-gradient(rgba(8,9,9,0) 35.7%,#080909)}
+.rv-stage{position:absolute;left:0;top:0;z-index:2;width:440px;transform-origin:0 0}
+.rv-chrome{position:absolute;left:0;right:0;top:var(--top);height:0;z-index:6;opacity:0;transition:opacity .4s ease-out}
+.rv.entered .rv-chrome{opacity:1}
+.rv-x::after,.rv-snd::after{content:"";position:absolute;inset:-6px}
+.rv-x,.rv-snd{position:absolute;top:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:rgba(244,244,241,.6);cursor:pointer;padding:0}
+.rv-x{left:20px}.rv-snd{right:20px}
+.rv-x svg,.rv-snd svg{width:16px;height:16px}
+.rv-demo{position:absolute;left:50%;top:50px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(244,244,241,.6);color:#0E0E0E;font:800 12px/1.2 "Sofia Sans",sans-serif;letter-spacing:.02em}
+.rv-demo svg{width:13px;height:13px}
+.rv-box{position:absolute;left:0;top:0;width:230px;height:230px;z-index:1;mix-blend-mode:screen;will-change:transform,opacity}
+.rv-box>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.6)}
+.rv-box video{opacity:0}
+.rv-box .rv-still{transition:opacity .24s ease-out}
+.rv-reel{position:absolute;top:0;bottom:0;z-index:2;overflow:hidden;pointer-events:none}
+.rv-reel.soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.rv-card{--tc:#BEC4C1;position:absolute;left:0;top:0;width:158px;height:213px;border-radius:17.4px;background:#1A1A1A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);will-change:transform,opacity}
+.rv-card img{position:absolute;inset:12.6px;width:calc(100% - 25.2px);height:calc(100% - 25.2px);object-fit:contain;border-radius:7.9px}
+.rv-card i{position:absolute;left:11px;top:11px;width:7.9px;height:7.9px;border-radius:50%;background:var(--tc)}
+.rv-card.grail{background:conic-gradient(from var(--sa,0deg),#B37400,#FFAA00,#fff,#FFE08A,#D18C00,#B37400);box-shadow:none;animation:rv-spin 2.4s linear infinite}
+.rv-card.grail::before{content:"";position:absolute;inset:1.25px;border-radius:16.2px;background:#1A1A1A}
+.rv-card.won{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;box-shadow:0 0 44px 6px color-mix(in srgb,var(--tc) 55%,transparent)}
+.rv-card.won.grail{box-shadow:0 0 44px 6px color-mix(in srgb,var(--tc) 55%,transparent)}
+@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rv-spin{to{--sa:360deg}}
+.rv-res{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;padding:calc(var(--top) + 86px) 16px calc(24px + var(--bot,0px));opacity:0;transition:opacity .3s}
+.rv-res.on{opacity:1}
+.rv-res[hidden]{display:none}
+.rv-art{flex:1 1 auto;min-height:120px;width:100%;max-width:368px;display:grid;place-items:center;padding:0 8px}
+.rv-art img{max-width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;transition:transform .22s ease-in}
+.rv-pill{--tc:#BEC4C1;display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--tc) 22%,#0E0E0E);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 40%,transparent)}
+.rv-pill b{padding:3px 6.5px 3px 8px;border-radius:999px;background:var(--tc);color:#0E0E0E;font:900 12px/1.2 "Sofia Sans",sans-serif;letter-spacing:1.5px}
+.rv-pill span{font:600 16px/1.2 "Sofia Sans",sans-serif;letter-spacing:1.6px;text-transform:uppercase;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-name{margin:0;max-width:400px;text-align:center;font:900 24px/1.15 "Sofia Sans",sans-serif;color:rgba(244,244,241,.6);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-val{font:900 40px/1.1 "Sofia Sans",sans-serif;color:#F4F4F1;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.rv-cta{width:100%;max-width:380px;text-align:center}
+.rv-cta h4{margin:0;font:800 20px/1.2 "Sofia Sans",sans-serif}
+.rv-cta p{margin:3px 0 10px;font-size:15px;line-height:1.35;color:rgba(244,244,241,.6)}
+.rv-cta p b{color:#F4F4F1}
+.rv-cta a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:linear-gradient(90deg,#106852,#2FAE8B);box-shadow:0 8px 30px rgba(46,174,139,.25);color:#fff;font:600 19px/1 "Sofia Sans",sans-serif;text-decoration:none}
+.rv-acts{display:grid;grid-template-columns:1fr 1fr;width:100%;padding-top:4px}
+.rv-acts button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#F4F4F1;font:400 14px/1 "Sofia Sans",sans-serif;cursor:pointer;padding:0}
+.rv-acts span{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rv-acts svg{width:26px;height:26px}
+.rv-res.locked .rv-acts,.rv-res.locked .rv-cta{opacity:.4;pointer-events:none;transition:opacity .15s}
+.rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+.rv .rv-x:focus-visible,.rv .rv-snd:focus-visible,.rv-acts button:focus-visible,.rv-cta a:focus-visible{outline:3px solid #2EB897;outline-offset:3px}
+html.rv-lock,html.rv-lock body{overflow:hidden}
+
 /* desktop */
 @media(min-width:860px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:12px}
@@ -243,6 +331,19 @@ body.host .sbar{display:none}
   </div>
 </section>
 
+<section class="wrap sec narrow" id="demo">
+  <h2 class="cond">Try a demo spin</h2>
+  <p class="lead">Spin a real Thrillbox box free, as many times as you like, on the same screen as the app. Nothing is spent or kept.</p>
+  <div class="dtabs" id="dtabs" role="group" aria-label="Pick a box"></div>
+  <div class="dpage" id="dpage">
+    <h3 id="dtitle">Loading the boxes…</h3>
+    <div class="drange"><div><small>FROM</small><b id="dfrom">–</b></div><i></i><div><small>UP TO</small><b id="dupto">–</b></div></div>
+    <div class="dbox"><img id="dart" alt="" width="330" height="270"></div>
+    <div class="dbtns"><button class="dbtn" id="dspin" type="button" disabled>Demo</button><a class="dbtn go" id="dopen" target="_blank" rel="noopener">Open in Thrillbox</a></div>
+  </div>
+  <p class="dfine">Demo only: spins don't add tickets, and demo results don't follow a box's odds. Real odds are shown in the app.</p>
+</section>
+
 <section class="wrap sec narrow">
   <h2 class="cond">The prize</h2>
   <div class="card prize">
@@ -304,6 +405,34 @@ body.host .sbar{display:none}
 <div class="lock" id="lock"><form id="lockf" autocomplete="off"><h2>Host access</h2><p>Enter the host password to run the live draw.</p><input id="pw" type="password" placeholder="Password" aria-label="Host password"><button class="btn" type="submit">Unlock</button><p class="err" id="pwerr"></p><a class="x" href="#">Back to the public page</a></form></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Demo spin" hidden>
+  <div class="rv-bg"><div class="rv-glow"></div></div>
+  <div class="rv-halo" id="rvHalo"></div>
+  <div class="rv-ground" id="rvGround"><div class="rv-glow"></div><div class="rv-latw"><div class="rv-lat" id="rvLat"></div></div><div class="rv-floor"></div></div>
+  <!-- Outside the scaled stage: the clip is screened onto the room, which an isolated group would hide. -->
+  <div class="rv-box" id="rvBox"><video id="rvVid" muted playsinline preload="auto" disablepictureinpicture></video><img class="rv-still" id="rvStill" alt=""></div>
+  <div class="rv-stage" id="rvStage">
+    <div class="rv-reel" id="rvReel" aria-hidden="true"></div>
+    <div class="rv-res" id="rvRes" hidden>
+      <div class="rv-art"><img id="rvArt" alt=""></div>
+      <span class="rv-pill" id="rvPill"><b></b><span></span></span>
+      <h3 class="rv-name" id="rvName"></h3>
+      <div class="rv-val" id="rvVal"></div>
+      <div class="rv-cta"><h4 id="rvH"></h4><p id="rvP"></p><a id="rvGet" target="_blank" rel="noopener">Go to Thrillbox</a></div>
+      <div class="rv-acts">
+        <button type="button" id="rvMore"><span><svg viewBox="0 0 24 24" fill="none" stroke="#2EB897" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.9L20 8"/><path d="M20 3v5h-5"/><path d="M20 13a8 8 0 0 1-14 4.9L4 16"/><path d="M4 21v-5h5"/></svg></span>One more</button>
+        <button type="button" id="rvClose2"><span><svg viewBox="0 0 24 24" fill="none" stroke="#F4F4F1" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Close</button>
+      </div>
+    </div>
+    <div class="rv-chrome">
+      <button class="rv-x" type="button" id="rvClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="rv-demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L15 9"/><path d="M15 3v3M18 4.5l-1.5 1.5M19.5 9h-3M9 4l.8 1.6M21 14l-1.4-.6"/></svg>DEMO</span>
+      <button class="rv-snd" type="button" id="rvSnd" aria-label="Sound off"></button>
+    </div>
+  </div>
+  <p class="rv-sr" id="rvSr" aria-live="polite"></p>
+  <canvas class="rv-fx" id="rvFx"></canvas>
+</div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -375,8 +504,9 @@ const rowH=()=>document.querySelector('.reel div')?.offsetHeight||72;
 const pad=k=>String(k).padStart(2,'0');
 const item=x=>`<div><b>${dn(x.e)}</b><span><em>Ticket ${pad(x.k)}</em>${x.e.t>1?` of ${pad(x.e.t)}`:''}</span></div>`;
 let tk=0,tkBusy=false;
-function ticker(){clearInterval(tk);tk=setInterval(()=>{if(spinning||winner||tkBusy||reduce||document.hidden)return;tkBusy=true;const r=$('reel'),h=rowH(),off=(r.parentElement.offsetHeight/2-h/2)-3*h;r.style.transition='transform .7s cubic-bezier(.4,0,.2,1)';r.style.transform=`translateY(${off-h}px)`;setTimeout(()=>{if(spinning||winner){tkBusy=false;return}r.firstElementChild&&r.firstElementChild.remove();r.insertAdjacentHTML('beforeend',item(weighted()));r.style.transition='none';r.style.transform=`translateY(${off}px)`;tkBusy=false},750)},1500)}
+function ticker(){clearInterval(tk);tk=setInterval(()=>{if(!total||spinning||winner||tkBusy||reduce||document.hidden)return;tkBusy=true;const r=$('reel'),h=rowH(),off=(r.parentElement.offsetHeight/2-h/2)-3*h;r.style.transition='transform .7s cubic-bezier(.4,0,.2,1)';r.style.transform=`translateY(${off-h}px)`;setTimeout(()=>{if(spinning||winner){tkBusy=false;return}r.firstElementChild&&r.firstElementChild.remove();r.insertAdjacentHTML('beforeend',item(weighted()));r.style.transition='none';r.style.transform=`translateY(${off}px)`;tkBusy=false},750)},1500)}
 function idleReel(){
+  if(!total)return;
   const pick=[];for(let i=0;i<7;i++)pick.push(weighted());
   const r=$('reel');r.style.transition='none';
   r.innerHTML=pick.map(item).join('');
@@ -469,10 +599,12 @@ setState();fetchLive().then(()=>{if(live)setState()});
 setInterval(async()=>{await fetchLive();if(src==='live'&&!spinning&&!winner)setState()},60000);
 ticker();cd();setInterval(cd,1000);
 
-const OL='https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&c=rolex_giveaway&deep_link_value=referral&deep_link_sub1=WATCHKING',AS_URL='https://apps.apple.com/us/app/thrillbox/id6811646172',GP_URL='https://play.google.com/store/apps/details?id=com.tech5711.thrillbox';
+const OL='https://thrillbox.onelink.me/Tn74?pid=creator_thewatchkingnyc&c=rolex_giveaway&deep_link_value=referral&deep_link_sub1=WATCHKING',GP_URL='https://play.google.com/store/apps/details?id=com.tech5711.thrillbox';
 const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
 const ga=$('getapp');ga.href=OL;ga.target='_blank';ga.rel='noopener';const ga2=$('getapp2');ga2.href=OL;ga2.target='_blank';ga2.rel='noopener';ga2.addEventListener('click',()=>{try{navigator.clipboard.writeText('WATCHKING').catch(()=>{})}catch(e){}});
-if(!isIOS&&!isAnd){document.querySelectorAll('.store').forEach(a=>{a.href=a.dataset.store==='ios'?AS_URL:GP_URL})}
+// Desktop: Google Play carries the code in its install referrer, as the OneLink does on Android; the App Store can't, so it keeps the OneLink.
+const GP_REF=GP_URL+'&referrer='+encodeURIComponent('pid=creator_thewatchkingnyc&c=rolex_giveaway&deep_link_value=referral&deep_link_sub1=WATCHKING');
+if(!isIOS&&!isAnd){document.querySelectorAll('.store').forEach(a=>{a.href=a.dataset.store==='ios'?OL:GP_REF})}
 const cc=()=>{try{navigator.clipboard.writeText('WATCHKING').catch(()=>{})}catch(e){}};
 ga.addEventListener('click',cc);document.querySelectorAll('.store,.openapp a').forEach(a=>a.addEventListener('click',cc));
 if(isIOS||isAnd){document.querySelectorAll('.stores').forEach(s=>{const keep=s.querySelector(`[data-store="${isIOS?'ios':'android'}"]`);if(keep)s.prepend(keep)})}
@@ -480,6 +612,324 @@ const cp2=$('copy2'),cp2s=cp2.querySelector('small');cp2.addEventListener('click
 const cp3=$('copy3'),cp3s=cp3.querySelector('span');cp3.addEventListener('click',()=>{try{navigator.clipboard.writeText('WATCHKING').then(()=>{cp3s.textContent='Copied ✓';setTimeout(()=>cp3s.textContent='100% match up to $250 · tap to copy',1800)},()=>{cp3s.textContent='Copy failed, type it in the app'})}catch(e){}});
 if('IntersectionObserver' in window){let codeVis=true,footVis=false,getVis=false;const sb=$('sbar');const upd=()=>{const on=!codeVis&&!footVis&&!getVis;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');cp2.tabIndex=on?0:-1;ga2.tabIndex=on?0:-1};
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.classList.contains('code'))codeVis=e.isIntersecting||e.boundingClientRect.top>0;else if(e.target.tagName==='FOOTER')footVis=e.isIntersecting;else getVis=e.isIntersecting}upd()});io.observe(document.querySelector('.hero .code'));io.observe(document.querySelector('footer'))}
+
+// Demo spins: the app's reveal (RevealEngine, ReelPath, ReelRevealStage, ResultStage) and its demo mix (AppState.demoWeights).
+// A preview, never an open: nothing is bought, kept or sent anywhere.
+{
+const TC={COMMON:'#BEC4C1',UNCOMMON:'#4AD696',RARE:'#2663EE',EPIC:'#A855F7',LEGENDARY:'#FFAA00',MYTHIC:'#EF4444'};
+const TL={COMMON:'Common',UNCOMMON:'Uncommon',RARE:'Rare',EPIC:'Epic',LEGENDARY:'Legendary',MYTHIC:'Mythic'};
+const CTA=[
+  ['Want to try your luck?','Open the {box} for real in Thrillbox. Sign up with code <b>WATCHKING</b>.','Go to Thrillbox'],
+  ['That was the demo','In the app, the watch you open is yours to keep, ship or sell back.','Open it for real'],
+  ['Make it count','A real {box} open adds <b>{t} tickets</b> to the Rolex draw.','Get Thrillbox'],
+  ['Like what you saw?','Code <b>WATCHKING</b> matches your first deposit 100%, up to $250.','Get the match'],
+  ['Ready for the real one?','Same box, same watches. Open it in Thrillbox with code <b>WATCHKING</b>.','Go to Thrillbox'],
+  ['Your turn, for real','Every $25 you spend on boxes is <b>one ticket</b> for the Rolex.','Download Thrillbox'],
+  ['Not bad for a demo','Open the {box} in Thrillbox and <b>{t} tickets</b> join the Rolex draw.','Open for real'],
+  ['Now do it for keeps','Real opens ship to your door. Code <b>WATCHKING</b> doubles your first deposit, up to $250.','Go to Thrillbox']
+];
+// RevealView.celebration: particles and lifetime per tier; Common gets none.
+const CEL={UNCOMMON:[24,1.1],RARE:[36,1.3],EPIC:[85,1.8],LEGENDARY:[170,2.6],MYTHIC:[240,3]};
+const DOL=OL+'&af_adset=demo_spin';
+// RevealMetrics and RevealTiming, in points and seconds; Turbo is not offered here.
+const CW=158,CH=213,STEP=174,ENTRY=-2*STEP,BOXW=230*1.6;
+const T={entrance:.4,handoff:.24,lidOpen:.28,lidHold:.16,clip:4,minimumOpen:2,burst:.42,afterBurst:.24,run:2.2,launch:700,crawl:2,crawlCards:5,drag:1.4,overshoot:.25,creepExitRatio:2.25,teaseGap:.25,teaseHoldShare:.45,edgeHoldShare:.32,edgeGap:.65,edgeDragScale:1.15,teaseDrift:.05,teaseReleaseRatio:.5,crawlEase:2,heavyTickRange:5,land:.25,burstIn:.3,beforeResult:.4,result:.3,countUp:.5,restart:.2,backdropOpacity:.25,roomAmbient:.35,reduced:.25};
+const REEL_COUNT=20,WIN=REEL_COUNT-4;
+// ReelRevealStage: the centred card grows and lights; the rest dim.
+const CENTRE=1.18,DIM=.82,LANDED=1.26,DOP=.42,DBR=-.22,DSAT=.55,PLATEAU=.22;
+
+const sleep=s=>new Promise(r=>setTimeout(r,s*1000));
+const usd=v=>'$'+(v%1===0?v.toLocaleString('en-US'):v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const r01=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+
+// The site's demo mix: the app's shape (Common at most 0.5%, the rest to the first stocked tier) with Rare and up lifted.
+// Fixed shares of every demo, whatever a box stocks; a tier the box lacks passes its share to the rest.
+const MIX={RARE:.40,EPIC:.08,LEGENDARY:.03,MYTHIC:.01};
+function weights(items,oddsTotal){
+  const total=oddsTotal||items.reduce((s,x)=>s+Math.max(0,x.o),0),tiers={};
+  for(const x of items)if(x.o>0)tiers[x.t]=(tiers[x.t]||0)+x.o;
+  const watches=Object.values(tiers).reduce((a,b)=>a+b,0);
+  const rest=['UNCOMMON','RARE','COMMON','EPIC','LEGENDARY','MYTHIC'].find(t=>(tiers[t]||0)>=.05*watches);
+  if(!(watches>0)||!rest)return items.map(()=>0);
+  const open=t=>(tiers[t]||0)/total;
+  const sh={UNCOMMON:open('UNCOMMON'),COMMON:Math.min(open('COMMON'),.005),...MIX};
+  for(const t of Object.keys(sh))if(!((tiers[t]||0)>0)||t===rest)delete sh[t];
+  sh[rest]=Math.max(0,1-Object.values(sh).reduce((a,b)=>a+b,0));
+  return items.map(x=>x.o>0&&tiers[x.t]?(sh[x.t]||0)*x.o/tiers[x.t]:0);
+}
+
+// ReelPath: a run launched at speed, a crawl, then one of four arrivals, each seam pinned to a speed.
+const hermite=(p0,p1,v0,v1,time,u)=>{const u2=u*u,u3=u2*u;return p0*(2*u3-3*u2+1)+time*v0*(u3-2*u2+u)+p1*(-2*u3+3*u2)+time*v1*(u3-u2)};
+function reelPath(arrival,winnerIndex){
+  const dragTime=arrival==='edge'?T.drag*T.edgeDragScale:T.drag;
+  const gap=arrival==='creep'?STEP/2:arrival==='tease'?STEP*T.teaseGap:arrival==='edge'?STEP*T.edgeGap:0;
+  const hoverTime=dragTime*(arrival==='edge'?T.edgeHoldShare:T.teaseHoldShare);
+  const drift=STEP*T.teaseDrift,hoverMean=hoverTime>0?drift/hoverTime:0,pushEntry=hoverMean*T.teaseReleaseRatio;
+  const crawlExit=arrival==='settle'?STEP*T.overshoot/(dragTime*4/27):arrival==='creep'?T.creepExitRatio*gap/dragTime:T.crawlEase*hoverMean;
+  const center=winnerIndex*STEP,travel=center-gap-ENTRY;
+  const crawlDistance=Math.min(T.crawlCards*STEP,travel*.6);
+  const crawlEnd=center-gap,crawlStart=crawlEnd-crawlDistance,hoverEnd=crawlEnd+drift;
+  const runTime=T.run,crawlTime=T.crawl,crawlEntry=crawlDistance*T.crawlEase/crawlTime;
+  const duration=runTime+crawlTime+dragTime;
+  return {duration,entry:ENTRY,center,position(el){
+    if(el>=duration)return center;
+    if(el<runTime)return hermite(ENTRY,crawlStart,T.launch,crawlEntry,runTime,el/runTime);
+    if(el<runTime+crawlTime)return hermite(crawlStart,crawlEnd,crawlEntry,crawlExit,crawlTime,(el-runTime)/crawlTime);
+    const into=el-runTime-crawlTime,d=into/dragTime;
+    if(arrival==='creep')return hermite(crawlEnd,center,crawlExit,0,dragTime,d);
+    if(arrival==='settle')return center+dragTime*crawlExit*(d-2*d*d+d*d*d);
+    if(into<hoverTime)return hermite(crawlEnd,hoverEnd,crawlExit,pushEntry,hoverTime,into/hoverTime);
+    const pushTime=dragTime-hoverTime;return hermite(hoverEnd,center,pushEntry,0,pushTime,(into-hoverTime)/pushTime);
+  }};
+}
+
+// Sound: the producer's set from the app, played as the app plays it; one switch, remembered.
+const SND={ctx:null,raw:{},buf:{},gain:{},on:(()=>{try{return localStorage.getItem('tbx-demo-sound')!=='off'}catch(e){return true}})()};
+function sndInit(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!D)return;
+  if(!SND.ctx){SND.ctx=new AC();for(const [k,p] of Object.entries(SND.raw))p.then(a=>a&&SND.ctx.decodeAudioData(a)).then(b=>{if(b)SND.buf[k]=b}).catch(()=>{})}
+  if(SND.ctx.state==='suspended')SND.ctx.resume();
+}
+function play(keys,loop){
+  if(!SND.on||!SND.ctx)return null;const k=keys.find(k=>SND.buf[k]);if(!k)return null;
+  const src=SND.ctx.createBufferSource(),g=SND.ctx.createGain();src.buffer=SND.buf[k];src.loop=!!loop;g.gain.value=SND.gain[k]??1;src.connect(g).connect(SND.ctx.destination);src.start();return {src,g};
+}
+function release(node,fade=.3){if(!node)return;const t=SND.ctx.currentTime;try{node.g.gain.setValueAtTime(node.g.gain.value,t);node.g.gain.linearRampToValueAtTime(0,t+fade);node.src.stop(t+fade+.05)}catch(e){}}
+const buzz=ms=>{if(SND.on&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
+const SON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function sndIcon(){const b=$('rvSnd');b.innerHTML=SND.on?SON:SOFF;b.setAttribute('aria-label',SND.on?'Sound on':'Sound off')}
+
+let D=null,box=null,cum=[],loading=null,spins=0;
+let rvOn=false,runId=0,s=1,stageH=820,reelW=440,phase='charge',reel=[],cards=[],win=null,videoOK=false,loopNode=null;
+const rv=$('rv'),stage=$('rvStage'),vid=$('rvVid'),still=$('rvStill'),boxEl=$('rvBox'),reelEl=$('rvReel'),res=$('rvRes'),halo=$('rvHalo'),ground=$('rvGround');
+const alive=id=>id===runId&&rvOn;
+const behind=on=>document.querySelectorAll('body>header,body>main,body>footer,#sbar').forEach(el=>{el.inert=on});
+
+function fit(){
+  s=Math.min(innerWidth/440,innerHeight/820,1.25);stageH=innerHeight/s;
+  const probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(probe);const ps=getComputedStyle(probe),safe=parseFloat(ps.paddingTop)||0,bot=parseFloat(ps.paddingBottom)||0;probe.remove();
+  stage.style.cssText=`height:${stageH}px;transform:translate(${(innerWidth-440*s)/2}px,0) scale(${s});--top:${16+safe/s}px;--bot:${bot/s}px`;
+  const side=230*s;boxEl.style.left=`${innerWidth/2-side/2}px`;boxEl.style.top=`${innerHeight/2-side/2}px`;boxEl.style.width=boxEl.style.height=`${side}px`;
+  reelW=Math.min(innerWidth/s,520);reelEl.classList.toggle('soft',reelW<innerWidth/s-1);reelEl.style.left=`${(440-reelW)/2}px`;reelEl.style.width=`${reelW}px`;
+  // RevealView.roomHalo: light around the box, never across it.
+  const R=BOXW/2*s,h=box&&/^#[0-9a-f]{6}$/i.test(box.hue)?box.hue:'#0E5C4A';
+  halo.style.background=`radial-gradient(circle ${3*R}px at 50% 50%,${h}00 ${.9*R}px,${h}99 ${1.6*R}px,${h}00 ${3*R}px)`;
+  if(rvOn&&(phase==='spin'||phase==='land'))drawReel(lastOffset,phase==='land');
+}
+function glow(v,dur,ease){halo.style.transition=`opacity ${dur}s ${ease||'ease-in'}`;halo.style.opacity=v}
+function pack(v,dur){boxEl.style.transition=`opacity ${dur}s ease-out`;boxEl.style.opacity=v}
+
+// The reel's strip: uniform filler, the draw four cards from the end.
+function buildReel(w){
+  reel=Array.from({length:REEL_COUNT},()=>box.items[Math.floor(Math.random()*box.items.length)]);reel[WIN]=w;
+  reelEl.innerHTML=reel.map(x=>`<div class="rv-card${x.t==='LEGENDARY'||x.t==='MYTHIC'?' grail':''}" style="--tc:${TC[x.t]||TC.COMMON};visibility:hidden"><i></i><img src="demo/w/${x.f}" alt="" decoding="async"></div>`).join('');
+  cards=[...reelEl.children];
+}
+let lastOffset=ENTRY;
+function emph(x,cx){const t=1-Math.min(1,Math.max(0,(Math.abs(x-cx)/STEP-PLATEAU)/(1-PLATEAU)));const q=t*t*(3-2*t);return q*q}
+function drawReel(offset,landed){
+  lastOffset=offset;const cx=reelW/2,cy=stageH/2;
+  cards.forEach((el,i)=>{
+    const x=cx+i*STEP-offset;
+    if(x<=-CW||x>=reelW+CW){el.style.visibility='hidden';return}
+    const won=landed&&i===WIN,e=won?1:emph(x,cx),sc=won?LANDED:DIM+(CENTRE-DIM)*e;
+    el.style.visibility='visible';
+    el.style.transform=`translate(${x-CW/2}px,${cy-CH/2}px) scale(${sc})`;
+    el.style.opacity=DOP+(1-DOP)*e;
+    el.style.filter=e>.999?'none':`saturate(${DSAT+(1-DSAT)*e}) brightness(${1+DBR*(1-e)})`;
+    el.style.zIndex=Math.round(e*100);
+  });
+}
+
+function resetForRun(){
+  phase='charge';win=null;reel=[];cards=[];reelEl.innerHTML='';
+  res.classList.remove('on');setTimeout(()=>{if(phase!=='result'){res.hidden=true;res.classList.remove('locked');$('rvArt').style.transform=''}},T.restart*1000);
+  ground.classList.remove('on');fx.stop();
+  pack(1,T.restart);glow(T.roomAmbient,T.restart,'ease');
+  if(videoOK){try{vid.pause();vid.currentTime=0}catch(e){}vid.style.opacity=1;still.style.opacity=0}
+  else{still.src=box.closed;still.style.opacity=1}
+}
+
+async function begin(){
+  const id=++runId;
+  resetForRun();
+  // Demo: the draw is local and immediate (AppState.demoPull), so the gate never waits.
+  const r=r01()*cum[cum.length-1];let i=cum.findIndex(c=>r<c);if(i<0)i=cum.length-1;
+  const w=box.items[i],arrival=['creep','settle','tease','edge'][Math.floor(Math.random()*4)];
+  buildReel(w);new Image().src=D.media+w.f;
+  if(reduce){
+    pack(0,T.reduced);drawReel(WIN*STEP,true);phase='land';reelEl.style.opacity=0;reelEl.style.transition=`opacity ${T.reduced}s`;requestAnimationFrame(()=>reelEl.style.opacity=1);
+    await sleep(T.reduced);if(!alive(id))return;
+    landed(w,id,true);return;
+  }
+  reelEl.style.transition='none';reelEl.style.opacity=1;
+  let openedAt=null;
+  let clip=false;
+  if(videoOK||box.opened){loopNode=play(['box_windup_loop'],true);play(['box_lid_open']);buzz(10)}
+  if(videoOK){
+    vid.playbackRate=vid.duration>0?vid.duration/T.clip:1;
+    try{await vid.play();clip=true}catch(e){}
+    if(!alive(id))return;
+  }
+  if(clip){glow(1,T.clip,'ease-in');openedAt=performance.now()}
+  else if(box.opened){
+    // No clip, or the browser refused it (iOS Low Power Mode): the lid beat, the opened photograph.
+    vid.style.opacity=0;still.style.transition=`opacity ${T.lidOpen}s`;still.src=box.opened;still.style.opacity=1;
+    glow(1,T.lidOpen+T.lidHold,'ease-in');await sleep(T.lidOpen+T.lidHold);if(!alive(id))return;
+  }
+  if(openedAt){const left=T.minimumOpen-(performance.now()-openedAt)/1000;if(left>0){await sleep(left);if(!alive(id))return}}
+  buzz(15);release(loopNode);loopNode=null;play(['box_windup_out']);
+  // The burst: the box dims to the reel's backdrop and the room goes out with it.
+  pack(T.backdropOpacity,T.burst);glow(0,T.burst,'ease-out');
+  await sleep(T.afterBurst);if(!alive(id))return;
+  phase='spin';play(['reel_launch']);
+  const path=reelPath(arrival,WIN),t0=performance.now();let lastTick=Math.round(path.entry/STEP);
+  await new Promise(done=>{
+    const frame=()=>{
+      if(!alive(id))return done();
+      const el=(performance.now()-t0)/1000,pos=path.position(el);drawReel(pos,false);
+      const tick=Math.round(pos/STEP);
+      if(tick!==lastTick){lastTick=tick;const heavy=WIN-tick<=T.heavyTickRange;play(heavy?['reel_tick_heavy','reel_tick']:['reel_tick']);if(heavy)buzz(6)}
+      if(el>=path.duration)return done();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+  if(!alive(id))return;
+  landed(w,id,false);
+}
+
+async function landed(w,id,instant){
+  phase='land';win=w;const c=cards[WIN];if(c)c.classList.add('won');drawReel(WIN*STEP,true);
+  ground.style.setProperty('--tc',TC[w.t]||TC.COMMON);$('rvLat').style.backgroundImage=lattice(TC[w.t]||TC.COMMON);ground.classList.add('on');
+  if(CEL[w.t]&&!reduce){fx.burst(w.t);play(['reveal_confetti'])}
+  buzz(w.t==='LEGENDARY'||w.t==='MYTHIC'?[30,40,30]:20);
+  play(['reveal_land_'+w.t.toLowerCase(),'reveal_land']);
+  await sleep(instant?T.reduced:T.beforeResult);if(!alive(id))return;
+  showResult(w,id);
+}
+
+function showResult(w,id){
+  phase='result';spins++;
+  const pill=$('rvPill');pill.style.setProperty('--tc',TC[w.t]||TC.COMMON);pill.querySelector('b').textContent=(TL[w.t]||'').toUpperCase();pill.querySelector('span').textContent=w.b;
+  $('rvName').textContent=w.n;$('rvSr').textContent=`Demo, ${box.title}: ${w.b} ${w.n}, ${TL[w.t]||''}, ${usd(w.v)}. One more, or close.`;
+  const art=$('rvArt');art.style.transition='none';art.style.transform='';art.alt=`${w.b} ${w.n}`;art.onerror=()=>{art.onerror=null;art.src=`demo/w/${w.f}`};art.src=D.media+w.f;
+  const [h,p,b]=CTA[(spins-1)%CTA.length];
+  $('rvH').textContent=h;$('rvP').innerHTML=p.replace(/\{box\}/g,esc(box.title)).replace(/\{t\}/g,Math.round(box.price/25));$('rvGet').textContent=b;
+  res.hidden=false;reelEl.style.transition=`opacity ${T.result}s`;reelEl.style.opacity=0;pack(0,T.result);glow(0,.01);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>res.classList.add('on')));
+  // ResultStage's count-up, whole dollars for a whole value.
+  const v=w.v,val=$('rvVal'),t0=performance.now(),dur=reduce?0:T.countUp*1000;
+  if(dur)play(['reveal_countup']);
+  const tick=()=>{if(!alive(id))return;const t=Math.min(1,(performance.now()-t0)/(dur||1));val.textContent=usd(t>=1?v:(v%1===0?Math.round(v*t):Math.round(v*t*100)/100));if(t<1)requestAnimationFrame(tick)};tick();
+}
+
+function throwCard(dir){
+  const art=$('rvArt');art.style.transition='transform .22s ease-in';art.style.transform=`translate(${dir*640}px,40px) rotate(${dir*640/18}deg)`;
+  res.classList.add('locked');play(['swipe_commit']);buzz(10);
+}
+async function oneMore(){
+  if(phase!=='result'||res.classList.contains('locked'))return;
+  throwCard(-1);const id=runId;await sleep(.2);if(!alive(id))return;
+  play(['open_confirmed']);begin();
+}
+async function openRv(){
+  if(rvOn||!box)return;
+  sndInit();rvOn=true;phase='charge';document.documentElement.classList.add('rv-lock');behind(true);
+  rv.hidden=false;sndIcon();
+  videoOK=false;still.style.transition='none';still.src=box.closed;still.style.opacity=1;vid.style.opacity=0;reelEl.innerHTML='';res.hidden=true;ground.classList.remove('on');
+  fit();pack(1,0);glow(T.roomAmbient,0);
+  // The page's own photograph travels from its slot to the reveal's, as the app's box does.
+  const o=$('dart').getBoundingClientRect(),k=o.width/(BOXW*s);
+  boxEl.style.transition='none';boxEl.style.transform=o.width?`translate(${o.left+o.width/2-innerWidth/2}px,${o.top+o.height/2-innerHeight/2}px) scale(${k})`:'';
+  const id=++runId;
+  // Read before the rewind: a seek drops readyState and fires no second loadeddata.
+  const loaded=!!box.video&&vid.getAttribute('src')===box.video&&vid.readyState>=2;
+  if(box.video&&!loaded){vid.src=box.video;vid.load()}
+  if(loaded)try{vid.pause();vid.currentTime=0}catch(e){}
+  const ready=!box.video?Promise.resolve(false):loaded?Promise.resolve(true):new Promise(ok=>{let done=false;const fin=v=>{if(!done){done=true;ok(v)}};vid.onloadeddata=()=>fin(true);vid.onerror=()=>fin(false);setTimeout(()=>fin(vid.readyState>=2),2500)});
+  play(['open_confirmed']);
+  requestAnimationFrame(()=>rv.classList.add('on'));
+  await sleep(T.entrance);if(!alive(id))return;
+  rv.classList.add('entered');
+  boxEl.style.transition=`transform ${T.entrance}s cubic-bezier(.42,0,.58,1)`;boxEl.style.transform='';
+  await sleep(T.entrance);if(!alive(id))return;
+  videoOK=await ready;if(!alive(id))return;
+  if(videoOK){vid.style.opacity=1;still.style.transition=`opacity ${T.handoff}s ease-out`;still.style.opacity=0}
+  $('rvClose').focus({preventScroll:true});
+  begin();
+}
+function closeRv(){
+  if(!rvOn)return;runId++;rvOn=false;release(loopNode,.15);loopNode=null;fx.stop();
+  rv.classList.remove('on','entered');try{vid.pause()}catch(e){}
+  setTimeout(()=>{if(!rvOn)rv.hidden=true},400);
+  document.documentElement.classList.remove('rv-lock');behind(false);$('dspin').focus({preventScroll:true});
+}
+async function closeFromResult(){
+  if(phase!=='result'||res.classList.contains('locked'))return closeRv();
+  throwCard(1);const id=runId;await sleep(.22);if(alive(id))closeRv();
+}
+
+// RarityGround: the brand badge on a lattice turned 30°, in the tier's colour.
+const BADGE='<path fill-rule="evenodd" clip-rule="evenodd" d="M72.83 0.0155993C75.579 -0.0132007 78.949 -0.0483995 81.198 0.3746C85.009 1.1128 88.553 2.8977 91.449 5.5382C95.831 9.4721 98.513 15.0208 98.908 20.971C98.987 22.2091 98.982 23.503 98.976 24.767C98.975 25.072 98.973 25.376 98.973 25.676L98.972 70.196C98.972 70.795 98.978 71.437 98.985 72.104C99.014 75.026 99.049 78.445 98.58 80.916C97.843 84.795 96.101 88.401 93.535 91.356C89.742 95.808 84.372 98.534 78.612 98.932C77.738 99.019 76.673 99.003 75.692 98.988C75.341 98.983 75 98.978 74.683 98.978L23.5969 98.98C23.4038 98.98 23.2133 98.98 23.025 98.981C21.3279 98.984 19.8029 98.987 18.0713 98.671C14.1957 97.961 10.5827 96.184 7.62253 93.53C3.21703 89.659 0.498024 84.154 0.0664238 78.231C-0.00997622 77.146 -0.00257377 75.927 0.00362623 74.774C0.00532623 74.46 0.00662458 74.151 0.00662458 73.85L0.00172651 24.535C0.00162651 24.342 0.00202651 24.155 0.00172651 23.9716C-0.00157349 21.9075 -0.00387493 20.383 0.396025 18.2362C1.10883 14.3777 2.80413 10.7798 5.31143 7.8061C9.14863 3.2654 14.3183 0.510796 20.194 0.081296C21.3848 0.00849602 22.6887 0.016796 23.9382 0.024396C24.3005 0.026596 24.6584 0.0281938 25.0074 0.0283938H71.061C71.604 0.0279938 72.201 0.0221993 72.83 0.0155993ZM74.43 10.7174C73.95 10.724 73.458 10.7314 72.952 10.7321L68.764 10.7272C68.48 10.7271 68.196 10.7226 67.912 10.7174C65.973 10.6821 64.07 10.6473 62.62 12.2222C62.225 12.6515 61.919 13.0759 61.679 13.62C60.951 15.3213 60.261 17.0785 59.577 18.8169C59.373 19.3357 59.17 19.8531 58.966 20.3667L57.255 24.677C57.163 24.909 57.06 25.149 56.956 25.391C56.259 27.012 55.486 28.81 57.022 30.225C57.424 30.593 57.916 30.842 58.445 30.946C58.964 31.049 60.445 31.033 61.378 31.022C61.575 31.02 61.748 31.019 61.882 31.019L68.47 30.997C68.595 30.997 68.721 30.996 68.846 30.995C70.3 30.986 71.742 30.979 72.705 31.788L72.706 31.787C72.714 31.793 72.721 31.801 72.729 31.807C72.784 31.855 72.838 31.906 72.89 31.959C72.899 31.968 72.908 31.976 72.916 31.985C72.932 32.001 72.947 32.019 72.962 32.036C72.987 32.063 73.011 32.091 73.035 32.12C73.05 32.139 73.065 32.157 73.08 32.176C73.148 32.264 73.213 32.359 73.274 32.46C73.285 32.479 73.296 32.499 73.307 32.518C73.332 32.561 73.355 32.605 73.378 32.651C73.385 32.664 73.392 32.677 73.399 32.691C73.425 32.745 73.451 32.8 73.475 32.857C73.486 32.882 73.495 32.908 73.505 32.933C73.523 32.976 73.539 33.021 73.555 33.066C73.563 33.088 73.57 33.11 73.578 33.132C73.607 33.22 73.634 33.311 73.659 33.406C73.685 33.5 73.707 33.598 73.728 33.7C73.733 33.725 73.738 33.75 73.743 33.776C73.766 33.896 73.788 34.022 73.805 34.153C73.978 35.523 73.064 36.686 72.217 37.766L72.157 37.843C72.012 38.027 71.87 38.21 71.737 38.39L68.667 42.544L46.1621 73.133C46.0089 73.342 45.8564 73.556 45.704 73.771C45.6822 73.802 45.6602 73.832 45.6383 73.863C45.2707 74.381 44.8975 74.901 44.4877 75.37C44.033 75.889 43.3997 76.185 42.7191 76.215C42.0158 76.247 41.3021 75.942 40.7984 75.446C40.3201 74.976 40.0669 74.307 40.0568 73.631C40.0434 72.725 41.6478 68.355 42.5415 65.92L42.618 65.711C42.7933 65.233 42.9342 64.848 43.0231 64.594L47.253 52.591C47.585 51.653 47.919 50.711 48.251 49.774C48.292 49.657 48.335 49.539 48.377 49.423C48.891 48.004 49.403 46.591 48.168 45.309C47.766 44.897 47.255 44.617 46.6967 44.503C46.2072 44.399 45.1842 44.41 44.468 44.418C44.3188 44.42 44.1829 44.421 44.0678 44.421L38.146 44.438C37.9411 44.439 37.6928 44.443 37.424 44.446C36.6251 44.458 35.6418 44.472 35.06 44.421C34.7255 44.393 34.396 44.32 34.08 44.204C32.2599 43.52 31.4359 41.448 32.1113 39.644C32.3277 39.066 32.5709 38.497 32.8137 37.929C32.901 37.725 32.9885 37.521 33.0746 37.316L40.9867 18.4353C41.0962 18.1683 41.2498 17.8325 41.4213 17.4573C42.0431 16.0971 42.9014 14.219 42.7534 13.2266C42.3742 10.6851 40.2767 10.706 38.3461 10.7253C38.198 10.7268 38.05 10.7279 37.9047 10.7282L33.9319 10.7351C32.4627 10.7371 30.9918 10.7356 29.5217 10.7341L28.5172 10.7331C26.1713 10.731 23.8311 10.7306 21.4869 10.7469C21.2384 10.7486 21.0207 10.7572 20.7738 10.7861C17.8635 11.0338 15.1705 12.4601 13.2922 14.747C11.8744 16.4422 10.951 18.5115 10.629 20.7179C10.4979 21.6417 10.5028 22.6599 10.5074 23.6244C10.5082 23.801 10.5094 23.976 10.5094 24.148L10.5113 73.155C10.5112 73.354 10.5106 73.558 10.5094 73.768C10.5088 73.862 10.508 73.959 10.5074 74.055C10.5 75.22 10.4916 76.492 10.5761 77.546C10.8138 80.654 12.2599 83.535 14.59 85.544C16.2334 86.97 18.2471 87.876 20.3853 88.152C21.3805 88.285 22.4691 88.279 23.5086 88.273C23.7181 88.272 23.9262 88.27 24.1305 88.27L73.941 88.269C74.209 88.269 74.494 88.271 74.788 88.273C75.908 88.281 77.161 88.29 78.161 88.199C81.168 87.942 83.943 86.444 85.847 84.051C87.168 82.42 88.021 80.447 88.313 78.352C88.458 77.304 88.464 76.228 88.461 75.162L88.46 74.905C88.459 74.692 88.458 74.479 88.458 74.267V24.988C88.458 24.852 88.459 24.711 88.46 24.566L88.462 24.221C88.469 23.1868 88.476 22.0063 88.389 21.1162C88.071 18.0292 86.564 15.1989 84.202 13.2492C81.007 10.6272 78.057 10.6675 74.43 10.7174Z"/>';
+const lattice=c=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 58 58"><g transform="translate(14 14) scale(${30/99})" fill="${c}">${BADGE}</g></svg>`)}")`;
+
+// ConfettiView: rectangles from the top edge under gravity, fading out at the end of their life.
+const fxc=$('rvFx'),fxx=fxc.getContext('2d');
+const fx={raf:0,ps:[],t0:0,life:0,
+  burst(tier){
+    const [n,life]=CEL[tier];const cols=[TC[tier],'#FFFFFF','#2EB897'];const W=innerWidth,H=innerHeight,dpr=devicePixelRatio||1;
+    fxc.width=W*dpr;fxc.height=H*dpr;fxx.setTransform(dpr,0,0,dpr,0,0);
+    this.ps=Array.from({length:n},(_,i)=>({x:Math.random(),vx:(Math.random()*120-60)*s,vy:(40+Math.random()*220)*s,spin:Math.random()*12-6,size:(6+Math.random()*6)*s,c:cols[i%cols.length],d:Math.random()*life*.15}));
+    this.t0=performance.now();this.life=life;cancelAnimationFrame(this.raf);this.frame();
+  },
+  frame(){
+    const W=innerWidth,H=innerHeight,el=(performance.now()-this.t0)/1000;fxx.clearRect(0,0,W,H);
+    const fade=Math.min(.7,this.life*.3);let live=false;
+    for(const p of this.ps){const t=el-p.d;if(t<=0){live=true;continue}if(t>=this.life)continue;
+      const x=p.x*W+p.vx*t,y=-24+p.vy*t+420*s*t*t/2;if(y>H+30)continue;live=true;
+      fxx.save();fxx.translate(x,y);fxx.rotate(p.spin*t);fxx.globalAlpha=t>this.life-fade?(this.life-t)/fade:1;fxx.fillStyle=p.c;
+      fxx.beginPath();fxx.roundRect?fxx.roundRect(-p.size/2,-p.size/4,p.size,p.size/2,1.5):fxx.rect(-p.size/2,-p.size/4,p.size,p.size/2);fxx.fill();fxx.restore()}
+    if(live)this.raf=requestAnimationFrame(()=>this.frame());else fxx.clearRect(0,0,W,H);
+  },
+  stop(){cancelAnimationFrame(this.raf);this.ps=[];fxx.clearRect(0,0,fxc.width,fxc.height)}
+};
+
+// The box page: the feed's title, range and art, with the app's Demo and Open buttons.
+function choose(i){
+  if(rvOn||!D.boxes[i])return;box=D.boxes[i];
+  const wt=weights(box.items,box.oddsTotal);let sum=0;cum=wt.map(v=>sum+=v);
+  document.querySelectorAll('.dtab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i==i)));
+  const vals=box.items.map(x=>x.v);
+  $('dtitle').textContent=box.title;$('dfrom').textContent=usd(Math.min(...vals));$('dupto').textContent=usd(Math.max(...vals));
+  $('dpage').style.setProperty('--hue',box.hue);$('dart').src=box.closed;$('dart').alt=box.title;
+  const open=$('dopen');open.textContent=`Open for ${usd(box.price)}`;open.setAttribute('aria-label',`Open the ${box.title} for ${usd(box.price)} in the Thrillbox app`);
+  $('dspin').disabled=!(sum>0);
+}
+function load(){
+  if(loading)return loading;
+  loading=fetch('demo/boxes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    D={media:d.media,sounds:d.sounds||{},boxes:d.boxes.filter(b=>b.items.length).map(b=>({...b,items:b.items.map(([id,b2,n,v,o,t,f])=>({id,b:b2,n,v,o,t,f}))}))};
+    if(!D.boxes.length)throw 0;
+    for(const [k,s] of Object.entries(D.sounds)){SND.gain[k]=s.v;SND.raw[k]=fetch('demo/'+s.f).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)}
+    $('dtabs').innerHTML=D.boxes.map((b,i)=>`<button class="dtab" type="button" data-i="${i}" aria-pressed="false"><img src="demo/box/${esc(b.slug)}.webp" alt="" width="64" height="64">${esc(b.title.replace(/ Box$/,''))}<small>${usd(b.price)}</small></button>`).join('');
+    choose(0);
+  }).catch(()=>{$('dtitle').textContent="The demo isn't available right now.";loading=null});
+  return loading;
+}
+$('dopen').href=DOL;$('dopen').addEventListener('click',cc);
+$('rvGet').href=DOL;$('rvGet').addEventListener('click',cc);
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('.dtab');if(b)choose(Number(b.dataset.i))});
+$('dspin').addEventListener('click',()=>{sndInit();load().then(openRv)});
+$('rvMore').addEventListener('click',oneMore);
+$('rvClose2').addEventListener('click',closeFromResult);
+$('rvClose').addEventListener('click',closeRv);
+$('rvSnd').addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('tbx-demo-sound',SND.on?'on':'off')}catch(e){}if(!SND.on){release(loopNode,.1);loopNode=null}else sndInit();sndIcon()});
+addEventListener('keydown',e=>{if(rvOn&&e.key==='Escape')closeRv()});
+addEventListener('resize',()=>{if(rvOn)fit()});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'800px 0px'});o.observe($('demo'))}else load();
+}
 }
 </script>
 </body>
